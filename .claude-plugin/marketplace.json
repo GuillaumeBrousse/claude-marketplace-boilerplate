@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "claude-marketplace",
+  "owner": {
+    "name": "Guillaume B",
+    "email": "contact@theboringportfolio.com"
+  },
+  "description": "A curated marketplace of Claude Code plugins — shared skills, subagents, slash commands, hooks, and MCP servers for the team.",
+  "version": "0.1.0",
+  "plugins": [
+    {
+      "name": "hello-world",
+      "source": "./plugins/hello-world",
+      "description": "Worked example plugin demonstrating a command, a subagent, a skill, and a hook. Copy it as a starting point for new plugins.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Guillaume B",
+        "email": "contact@theboringportfolio.com"
+      },
+      "keywords": ["example", "template", "starter"]
+    }
+  ]
+}

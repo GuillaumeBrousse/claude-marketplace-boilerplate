@@ -1,0 +1,23 @@
+# GitLab CI — mirrors .github/workflows/validate.yml
+# Validates the marketplace structure and checks that hook scripts are executable.
+
+stages:
+  - validate
+
+validate:
+  stage: validate
+  image: node:20
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - node scripts/validate.mjs
+    - |
+      missing=0
+      while IFS= read -r -d '' f; do
+        if [ ! -x "$f" ]; then
+          echo "error: $f is not executable (run: chmod +x $f)"
+          missing=1
+        fi
+      done < <(find plugins -type f -name '*.sh' -print0)
+      exit $missing

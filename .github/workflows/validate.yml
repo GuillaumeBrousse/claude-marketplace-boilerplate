@@ -1,0 +1,30 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Structural validation
+        run: node scripts/validate.mjs
+
+      - name: Check shell scripts are executable
+        run: |
+          missing=0
+          while IFS= read -r -d '' f; do
+            if [ ! -x "$f" ]; then
+              echo "::error file=$f::script is not executable (run: chmod +x $f)"
+              missing=1
+            fi
+          done < <(find plugins -type f -name '*.sh' -print0)
+          exit $missing
